@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { site, experience, education, skills } from "@/data/site";
+import { site, experience, education, skills, type Entry } from "@/data/site";
 
 export const metadata: Metadata = { title: "Information" };
-
-type Entry = { period: string; title: string; org: string; detail: string };
 
 function Rows({ items }: { items: Entry[] }) {
   return (
@@ -13,8 +11,18 @@ function Rows({ items }: { items: Entry[] }) {
           <div className="row-period">{e.period}</div>
           <div>
             <h3>{e.title}</h3>
-            <div className="org">{e.org}</div>
-            <p>{e.detail}</p>
+            <div className="org">
+              {e.org}
+              {e.place && <span className="place"> · {e.place}</span>}
+            </div>
+            {e.detail && <p>{e.detail}</p>}
+            {e.points && (
+              <ul className="points">
+                {e.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       ))}
@@ -28,7 +36,8 @@ export default function InformationPage() {
       <p className="eyebrow">Information</p>
       <h1 className="page-title">Experience &amp; skills</h1>
       <p className="lead">
-        {site.role} based in {site.location}.
+        {site.fullName}. Master&apos;s student at Stevens Institute of Technology, based in{" "}
+        {site.location}.
       </p>
       {site.resumeUrl && (
         <div className="hero-actions">
