@@ -43,6 +43,7 @@ export default function AboutPage() {
           <div className="btn-row left">
             <Link href="/contact" className="pill-btn dark">Get in touch</Link>
             <Link href="/projects" className="pill-btn">See my work</Link>
+            <a href={site.resumeUrl} className="pill-btn" download>Résumé ↓</a>
           </div>
         </Reveal>
       </div>

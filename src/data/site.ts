@@ -14,7 +14,7 @@ export const site = {
     "I turn messy business data into clear dashboards, reliable pipelines, and practical AI tools.",
   available: "Open to full-time roles",
   email: "gvsanjeeth11@gmail.com",
-  resumeUrl: "", // e.g. "/resume.pdf" — put the PDF in /public
+  resumeUrl: "/Sanjeeth_Rao_Resume.pdf", // PDF lives in /public
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sanjeeth-rao-0bb204266" },
   ],
