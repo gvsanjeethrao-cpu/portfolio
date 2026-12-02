@@ -180,6 +180,31 @@ main { flex: 1; padding: 72px 0 96px; }
 .row p { color: var(--muted); }
 
 .skill-list { color: var(--fg); }
+.row .place { color: var(--muted); }
+
+.points { list-style: none; margin-top: 12px; }
+.points li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+.points li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.gallery { display: grid; gap: 20px; margin-top: 24px; }
+.gallery figure { border: 1px solid var(--line); background: #fff; }
+.gallery img { display: block; width: 100%; height: auto; }
+.gallery figcaption {
+  font-size: 0.78rem;
+  color: #6b6b6b;
+  padding: 8px 12px;
+  border-top: 1px solid #e4e2dc;
+}
 
 /* ── About ────────────────────────────── */
 .prose p { margin-bottom: 1.4em; max-width: 640px; }

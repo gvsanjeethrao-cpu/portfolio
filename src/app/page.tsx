@@ -4,6 +4,7 @@ import { site, projects } from "@/data/site";
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured).slice(0, 3);
+  // Home shows a compact list; full details live on /projects
   return (
     <>
       <section className="hero">
