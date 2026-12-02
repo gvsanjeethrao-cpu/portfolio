@@ -1,122 +1,126 @@
+import Image from "next/image";
 import Link from "next/link";
-import DotField from "@/components/DotField";
-import RotatingWord from "@/components/RotatingWord";
-import LocalTime from "@/components/LocalTime";
-import Counter from "@/components/Counter";
+import CopyEmail from "@/components/CopyEmail";
 import Reveal from "@/components/Reveal";
-import WorkList from "@/components/WorkList";
-import SpinBadge from "@/components/SpinBadge";
-import { site, projects, stats, skills } from "@/data/site";
+import Shot from "@/components/Shot";
+import { slug } from "@/lib/slug";
+import { site, projects } from "@/data/site";
 
 export default function Home() {
-  const [first, ...rest] = site.name.split(" ");
-  const marquee = skills.flatMap((s) => s.items);
+  const featured = projects.find((p) => p.featured) ?? projects[0];
+  const others = projects.filter((p) => p !== featured);
+  const strip = projects.flatMap((p) => p.images);
 
   return (
     <>
       {/* ── Hero ─────────────────────────────── */}
-      <section className="hero">
-        <DotField />
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="container hero-inner">
-          <SpinBadge text="Data · Analytics · Applied AI · Open to work · " />
-          <p className="hero-kicker">
-            <span className="pill">
-              <span className="pulse" /> {site.available}
-            </span>
-            <span className="mono muted">{site.role}</span>
-          </p>
-
-          <h1 className="hero-title">
-            <span className="line"><span>{first}</span></span>
-            <span className="line"><span className="italic gold">{rest.join(" ")}.</span></span>
-          </h1>
-
-          <p className="hero-sub">
-            I turn messy business data into{" "}
-            <RotatingWord words={site.rotatingWords} />
-            <br />
-            that people actually use.
-          </p>
-
-          <div className="hero-actions">
-            <Link href="/projects" className="btn btn-gold">
-              See my work <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/contact" className="btn btn-ghost">
-              Get in touch
-            </Link>
-          </div>
+      <section className="hero container">
+        <div className="hero-grid">
+          <p className="eyebrow">Hi! I&apos;m {site.name}</p>
+          <h1 className="hero-title">{site.headline}</h1>
         </div>
 
-        <div className="container hero-foot mono">
-          <span>{site.location}</span>
-          <span className="scroll-cue" aria-hidden="true">
-            <span /> Scroll
+        <div className="info-bar">
+          <span>
+            <span className="muted">Based in</span> 📍 {site.location}
           </span>
-          <LocalTime timeZone={site.timeZone} />
+          <span>
+            <span className="status-dot" aria-hidden="true" /> {site.available}
+          </span>
+          <CopyEmail email={site.email} />
         </div>
       </section>
 
-      {/* ── Marquee ──────────────────────────── */}
-      <div className="marquee" aria-label="Skills">
-        <div className="marquee-track">
+      {/* ── Screenshot strip ─────────────────── */}
+      <div className="strip" aria-label="Project screenshots">
+        <div className="strip-track">
           {[0, 1].map((k) => (
-            <div className="marquee-group" key={k} aria-hidden={k === 1}>
-              {marquee.map((m, i) => (
-                <span key={m + k} className={i % 2 ? "outline" : ""}>
-                  {m} <em>✦</em>
-                </span>
+            <div className="strip-group" key={k} aria-hidden={k === 1}>
+              {strip.map((s) => (
+                <Image
+                  key={s.src + k}
+                  src={s.src}
+                  alt={k === 0 ? s.alt : ""}
+                  width={Math.round((s.w / s.h) * 240)}
+                  height={240}
+                  sizes="400px"
+                  unoptimized={s.src.endsWith(".svg")}
+                />
               ))}
             </div>
           ))}
         </div>
       </div>
 
-      {/* ── Selected work ────────────────────── */}
-      <section className="container section" id="work">
-        <Reveal className="section-label">
-          <span className="mono">(01)</span> Selected work
-        </Reveal>
-        <Reveal delay={100}>
-          <WorkList projects={projects} />
-        </Reveal>
-      </section>
+      {/* ── Featured project (dark) ──────────── */}
+      <section className="featured">
+        <div className="container">
+          <Reveal>
+            <p className="eyebrow">Featured</p>
+            <h2 className="featured-title">{featured.title}</h2>
+            <p className="featured-text">{featured.description}</p>
+          </Reveal>
 
-      {/* ── Stats ────────────────────────────── */}
-      <section className="container section" id="numbers">
-        <Reveal className="section-label">
-          <span className="mono">(02)</span> By the numbers
-        </Reveal>
-        <div className="stats">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 90} className="stat">
-              <div className="stat-num">
-                <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} />
-              </div>
-              <p>{s.label}</p>
+          {featured.metrics && (
+            <Reveal className="metrics">
+              {featured.metrics.map((m) => (
+                <div key={m.label}>
+                  <p className="metric-value">{m.value}</p>
+                  <p className="metric-label">{m.label}</p>
+                </div>
+              ))}
             </Reveal>
-          ))}
+          )}
+
+          <Reveal className="featured-hero">
+            <Shot shot={featured.images[0]} caption priority />
+          </Reveal>
+          <div className="grid-2">
+            {featured.images.slice(1, 5).map((s, i) => (
+              <Reveal key={s.src} delay={(i % 2) * 80}>
+                <Shot shot={s} caption sizes="(max-width: 900px) 100vw, 600px" />
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="center">
+            <Link href={`/projects#${slug(featured.title)}`} className="pill-btn light">
+              Read the case study
+            </Link>
+          </Reveal>
         </div>
       </section>
 
-      {/* ── About teaser ─────────────────────── */}
-      <section className="container section">
-        <Reveal className="section-label">
-          <span className="mono">(03)</span> Approach
-        </Reveal>
-        <Reveal delay={100}>
-          <p className="statement">
-            From <em>consulting rooms</em> to <em>LLM pipelines</em> — I care about one thing:
-            data that is <span className="gold italic">clean</span>,{" "}
-            <span className="gold italic">honest</span>, and{" "}
-            <span className="gold italic">useful</span> to the people who rely on it.
-          </p>
-        </Reveal>
-        <Reveal delay={200}>
-          <Link href="/about" className="u-link big-link">
-            More about me →
-          </Link>
+      {/* ── More projects ────────────────────── */}
+      {others.length > 0 && (
+        <section className="container section">
+          <Reveal>
+            <p className="eyebrow">Additional projects</p>
+          </Reveal>
+          {others.map((p) => (
+            <Reveal key={p.title} className="project-block">
+              <div className="project-block-text">
+                <p className="eyebrow small">{p.name}</p>
+                <h3>{p.summary}</h3>
+                <Link href={`/projects#${slug(p.title)}`} className="text-link">
+                  Learn more →
+                </Link>
+              </div>
+              <Shot shot={p.images[0]} sizes="(max-width: 900px) 100vw, 700px" />
+            </Reveal>
+          ))}
+        </section>
+      )}
+
+      {/* ── Closing ──────────────────────────── */}
+      <section className="container closing">
+        <Reveal>
+          <p className="eyebrow">Thanks for scrolling this far</p>
+          <h2>Want to learn a little more about me?</h2>
+          <div className="btn-row">
+            <Link href="/about" className="pill-btn dark">About me</Link>
+            <Link href="/information" className="pill-btn">Experience &amp; skills</Link>
+          </div>
         </Reveal>
       </section>
     </>

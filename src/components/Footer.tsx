@@ -1,38 +1,41 @@
-import FooterCta from "@/components/FooterCta";
-import LocalTime from "@/components/LocalTime";
+import Link from "next/link";
+import CopyEmail from "@/components/CopyEmail";
 import { site } from "@/data/site";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <FooterCta />
+        <div className="footer-top">
+          <Link href="/" className="logo static" aria-label="Home">
+            {site.initials}
+          </Link>
+          <nav className="footer-nav">
+            <Link href="/projects">The work</Link>
+            <Link href="/information">Info</Link>
+            <Link href="/about">About me</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+        </div>
 
-        <div className="footer-grid">
-          <div>
-            <p className="label">Email</p>
-            <a href={`mailto:${site.email}`} className="u-link">{site.email}</a>
-          </div>
-          <div>
-            <p className="label">Elsewhere</p>
+        <div className="footer-bottom">
+          <p>
+            <span className="muted">Get in touch: </span>
+            <CopyEmail email={site.email} />
+          </p>
+          <div className="footer-social">
             {site.socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="u-link">
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
                 {s.label} ↗
               </a>
             ))}
           </div>
-          <div>
-            <p className="label">Local time</p>
-            <LocalTime timeZone={site.timeZone} />
-          </div>
-          <div>
-            <p className="label">© {new Date().getFullYear()}</p>
-            <span>{site.location}</span>
-          </div>
         </div>
-      </div>
-      <div className="wordmark" aria-hidden="true">
-        {site.name}
+
+        <div className="wordmark">{site.name}</div>
+        <p className="fineprint">
+          © {new Date().getFullYear()} {site.fullName} · {site.location}
+        </p>
       </div>
     </footer>
   );

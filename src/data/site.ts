@@ -6,47 +6,80 @@
 export const site = {
   name: "Sanjeeth Rao",
   fullName: "Gona Venkata Sanjeeth Rao",
+  initials: "SR",
   role: "Data & AI Systems",
   location: "Jersey City, NJ",
+  headline: "Turning messy business data into clear dashboards and practical AI tools",
   tagline:
     "I turn messy business data into clear dashboards, reliable pipelines, and practical AI tools.",
+  available: "Open to full-time roles",
   email: "gvsanjeeth11@gmail.com",
   resumeUrl: "", // e.g. "/resume.pdf" — put the PDF in /public
-  timeZone: "America/New_York",
-  available: "Open to roles · 2026",
-  rotatingWords: ["dashboards", "pipelines", "AI tools", "decisions"],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sanjeeth-rao-0bb204266" },
   ],
 };
 
-// Animated counters on the home page
-export const stats = [
-  { value: 3.89, decimals: 2, prefix: "", suffix: "", label: "GPA at Stevens Institute of Technology" },
-  { value: 5.4, decimals: 1, prefix: "$", suffix: "M", label: "Revenue loss surfaced by my cancellation model" },
-  { value: 31, decimals: 0, prefix: "", suffix: "", label: "Features engineered into a single predictive model" },
-  { value: 0, decimals: 0, prefix: "$", suffix: "", label: "Cloud cost to run my offline LLM pipeline" },
-];
+export type Shot = { src: string; alt: string; w: number; h: number };
 
 export type Project = {
   title: string;
+  name: string; // short name shown as the small label
   year: string;
   summary: string;
   description: string;
   highlights?: string[];
+  metrics?: { value: string; label: string }[];
   tags: string[];
-  images?: { src: string; alt: string }[]; // files in /public
+  images: Shot[]; // files in /public — first one is the cover
   link?: string; // live demo
   repo?: string; // source code
   featured?: boolean;
 };
 
+const dash = (file: string, alt: string): Shot => ({
+  src: `/projects/hotel/${file}.png`,
+  alt,
+  w: 1600,
+  h: 1000,
+});
+
 export const projects: Project[] = [
   {
-    title: "LLM-Based PDF Table Extraction Pipeline",
+    title: "Hotel Cancellation Intelligence",
+    name: "Hotel Cancellation Analysis",
     year: "2026",
     summary:
-      "Extracts tables from unstructured PDFs and exports them as clean CSV, in the cloud or fully offline.",
+      "An analytics and prediction dashboard that forecasts NYC hotel cancellations and the revenue they put at risk.",
+    description:
+      "An end-to-end project on 12,000 bookings with 31 features: exploratory analysis, a Random Forest model that scores every booking, an interactive React dashboard, and an AI chatbot that answers questions grounded in the data — evaluated with Galileo AI for groundedness and accuracy.",
+    highlights: [
+      "Identified the most influential cancellation drivers and estimated $5.4M in revenue loss out of $13.4M.",
+      "Built a model that scores individual bookings so hotels can act early, with larger deposits or non-refundable rates.",
+      "Created an interactive dashboard (FastAPI + React) with an integrated AI chatbot answering questions from the data.",
+      "Evaluated the chatbot with Galileo AI for groundedness, accuracy, and truthfulness.",
+    ],
+    metrics: [
+      { value: "12,000", label: "Bookings analyzed" },
+      { value: "$5.4M", label: "Revenue at risk identified" },
+      { value: "0.71", label: "Model AUC" },
+    ],
+    tags: ["Python", "Random Forest", "FastAPI", "React", "Claude API", "Galileo AI"],
+    images: [
+      dash("overview", "Dashboard overview — KPIs, monthly cancellation trend, and risk bands"),
+      dash("analytics", "Cancellation rates by segment, lead time, deposit, and refund policy"),
+      dash("revenue", "Revenue retained vs. lost by hotel"),
+      dash("predict-result", "Live prediction for a single booking with top predictive factors"),
+      dash("high-risk", "High-risk bookings table ranked by cancellation probability"),
+    ],
+    featured: true,
+  },
+  {
+    title: "LLM-Based PDF Table Extraction",
+    name: "PDF Table Extraction Pipeline",
+    year: "2026",
+    summary:
+      "Extracts tables from unstructured PDFs and exports them as clean CSV — in the cloud or fully offline.",
     description:
       "Real-world PDFs mix text, images, and tables with constantly changing layouts. This pipeline uses large language models to find and rebuild those tables accurately, while keeping costs low enough to process large volumes of documents.",
     highlights: [
@@ -55,28 +88,9 @@ export const projects: Project[] = [
       "Built a fully offline version running a Qwen model on llama.cpp on a laptop CPU, with no cloud API or internet required.",
     ],
     tags: ["Python", "LLM APIs", "Qwen", "llama.cpp", "Prompt Engineering"],
-    images: [{ src: "/projects/pdf-pipeline.svg", alt: "Unstructured PDF tables converted into clean CSV" }],
-    featured: true,
-  },
-  {
-    title: "Hotel Cancellation Analysis",
-    year: "2026",
-    summary:
-      "Predicting NYC hotel cancellations and estimating $5.4M of revenue loss out of $13.4M.",
-    description:
-      "An end-to-end analytics project on a 31-feature booking dataset: from exploratory analysis to a predictive model, an interactive dashboard, and an AI chatbot that answers questions grounded in the data.",
-    highlights: [
-      "Used a Random Forest classifier and other ML techniques to identify the most influential cancellation drivers.",
-      "Built a model that scores individual bookings so hotels can act early, with larger deposits or non-refundable rates.",
-      "Created an interactive dashboard with an integrated AI chatbot answering questions from the data.",
-      "Evaluated the chatbot with Galileo AI for groundedness, accuracy, and truthfulness.",
-    ],
-    tags: ["Python", "Machine Learning", "Random Forest", "React", "AI Chatbot"],
     images: [
-      { src: "/projects/revenue_loss_by_zone.png", alt: "Estimated revenue loss by NYC zone" },
-      { src: "/projects/cancellation_rate_by_lead_time_bucket.png", alt: "Cancellation rate by booking lead time" },
+      { src: "/projects/pdf-pipeline.svg", alt: "Unstructured PDF tables converted into clean CSV", w: 1200, h: 600 },
     ],
-    featured: true,
   },
 ];
 
