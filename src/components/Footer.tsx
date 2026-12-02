@@ -24,6 +24,7 @@ export default function Footer() {
             <CopyEmail email={site.email} />
           </p>
           <div className="footer-social">
+            <a href={site.resumeUrl} download>Résumé ↓</a>
             {site.socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
                 {s.label} ↗

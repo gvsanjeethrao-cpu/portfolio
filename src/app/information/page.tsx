@@ -43,8 +43,8 @@ export default function InformationPage() {
         </p>
         {site.resumeUrl && (
           <div className="btn-row left">
-            <a href={site.resumeUrl} className="pill-btn dark" target="_blank" rel="noreferrer">
-              Download résumé
+            <a href={site.resumeUrl} className="pill-btn dark" download>
+              Download résumé ↓
             </a>
           </div>
         )}

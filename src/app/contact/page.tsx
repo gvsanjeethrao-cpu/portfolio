@@ -29,6 +29,12 @@ export default function ContactPage() {
             </div>
           ))}
           <div>
+            <p className="label">Résumé</p>
+            <a className="text-link" href={site.resumeUrl} download>
+              Download PDF ↓
+            </a>
+          </div>
+          <div>
             <p className="label">Location</p>
             <p>{site.location}</p>
           </div>
