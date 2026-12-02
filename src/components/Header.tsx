@@ -2,52 +2,39 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 
-const links = [
-  { href: "/projects", label: "Work" },
+const left = [
+  { href: "/projects", label: "The work" },
   { href: "/information", label: "Info" },
-  { href: "/about", label: "About" },
+];
+const right = [
+  { href: "/about", label: "About me" },
   { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const initials = site.name
-    .split(" ")
-    .map((s) => s[0])
-    .join("");
+  const item = (l: { href: string; label: string }, dotFirst: boolean) => {
+    const active = pathname.startsWith(l.href);
+    const dot = <span className={`dot ${active ? "filled" : ""}`} aria-hidden="true" />;
+    return (
+      <Link key={l.href} href={l.href} className="nav-link" aria-current={active ? "page" : undefined}>
+        {dotFirst && dot}
+        {l.label}
+        {!dotFirst && dot}
+      </Link>
+    );
+  };
 
   return (
-    <header className={`header ${scrolled ? "scrolled" : ""}`}>
-      <div className="container header-inner">
-        <Link href="/" className="brand" aria-label="Home">
-          <span className="brand-mark">{initials}</span>
-          <span className="brand-name">{site.name}</span>
-        </Link>
-        <nav className="nav">
-          {links.map((l, i) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={pathname.startsWith(l.href) ? "active" : ""}
-            >
-              <sup>0{i + 1}</sup>
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
+    <header className="nav">
+      <div className="nav-side">{left.map((l) => item(l, false))}</div>
+      <Link href="/" className="logo" aria-label={`${site.name} — home`}>
+        {site.initials}
+      </Link>
+      <div className="nav-side right">{right.map((l) => item(l, true))}</div>
     </header>
   );
 }

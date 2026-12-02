@@ -3,44 +3,48 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { about, site } from "@/data/site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About Me" };
 
 export default function AboutPage() {
   const [intro, ...rest] = about;
   return (
     <div className="container page">
-      <Reveal>
-        <p className="section-label"><span className="mono">(About)</span> Hello there</p>
-        <h1 className="page-title">
-          A little <span className="italic gold">about me</span>
-        </h1>
+      <Reveal className="page-head">
+        <p className="eyebrow">About me</p>
+        <h1 className="page-title">{intro}</h1>
       </Reveal>
 
       <div className="about-grid">
-        <Reveal className="about-card">
-          <div className="monogram" aria-hidden="true">
-            {site.name.split(" ").map((s) => s[0]).join("")}
+        <Reveal className="about-facts">
+          <div>
+            <p className="label">Based in</p>
+            <p>{site.location}</p>
           </div>
-          <dl>
-            <div><dt className="label">Based in</dt><dd>{site.location}</dd></div>
-            <div><dt className="label">Studying</dt><dd>Master&apos;s, Stevens Institute of Technology</dd></div>
-            <div><dt className="label">Focus</dt><dd>Analytics · BI · Applied AI</dd></div>
-            <div><dt className="label">Status</dt><dd><span className="pulse" /> {site.available}</dd></div>
-          </dl>
+          <div>
+            <p className="label">Studying</p>
+            <p>Master&apos;s, Stevens Institute of Technology</p>
+          </div>
+          <div>
+            <p className="label">Focus</p>
+            <p>Analytics · Business Intelligence · Applied AI</p>
+          </div>
+          <div>
+            <p className="label">Status</p>
+            <p>
+              <span className="status-dot" aria-hidden="true" /> {site.available}
+            </p>
+          </div>
         </Reveal>
 
-        <div className="about-text">
-          <Reveal><p className="statement small">{intro}</p></Reveal>
+        <Reveal className="about-text">
           {rest.map((para, i) => (
-            <Reveal key={i} delay={i * 80}><p>{para}</p></Reveal>
+            <p key={i}>{para}</p>
           ))}
-          <Reveal>
-            <div className="hero-actions">
-              <Link href="/contact" className="btn btn-gold">Say hello →</Link>
-              <Link href="/information" className="btn btn-ghost">View résumé</Link>
-            </div>
-          </Reveal>
-        </div>
+          <div className="btn-row left">
+            <Link href="/contact" className="pill-btn dark">Get in touch</Link>
+            <Link href="/projects" className="pill-btn">See my work</Link>
+          </div>
+        </Reveal>
       </div>
     </div>
   );

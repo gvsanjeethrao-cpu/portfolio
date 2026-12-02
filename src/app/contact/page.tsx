@@ -9,38 +9,37 @@ export const metadata: Metadata = { title: "Contact" };
 export default function ContactPage() {
   return (
     <div className="container page">
-      <Reveal>
-        <p className="section-label"><span className="mono">(Contact)</span> Say hello</p>
-        <h1 className="page-title huge">
-          Let&apos;s build <br />
-          something <span className="italic gold">great.</span>
-        </h1>
-      </Reveal>
-
-      <Reveal delay={100}>
-        <CopyEmail email={site.email} />
+      <Reveal className="page-head">
+        <p className="eyebrow">Contact</p>
+        <h1 className="page-title">Have a role, a project, or a question? I&apos;d love to hear from you.</h1>
       </Reveal>
 
       <div className="contact-grid">
-        <Reveal className="contact-side">
+        <Reveal className="about-facts">
           <div>
-            <p className="label">Elsewhere</p>
-            {site.socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="u-link">
-                {s.label} ↗
-              </a>
-            ))}
+            <p className="label">Email</p>
+            <CopyEmail email={site.email} className="large" />
           </div>
+          {site.socials.map((s) => (
+            <div key={s.label}>
+              <p className="label">{s.label}</p>
+              <a className="text-link" href={s.href} target="_blank" rel="noreferrer">
+                View profile ↗
+              </a>
+            </div>
+          ))}
           <div>
             <p className="label">Location</p>
             <p>{site.location}</p>
           </div>
           <div>
             <p className="label">Status</p>
-            <p><span className="pulse" /> {site.available}</p>
+            <p>
+              <span className="status-dot" aria-hidden="true" /> {site.available}
+            </p>
           </div>
         </Reveal>
-        <Reveal delay={100}>
+        <Reveal>
           <ContactForm />
         </Reveal>
       </div>

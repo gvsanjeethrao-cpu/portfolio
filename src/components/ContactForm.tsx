@@ -20,19 +20,19 @@ export default function ContactForm() {
   return (
     <form className="form" onSubmit={onSubmit}>
       <div className="field">
-        <input id="name" placeholder=" " required value={name} onChange={(e) => setName(e.target.value)} />
-        <label htmlFor="name">Your name</label>
+        <label htmlFor="name">Name</label>
+        <input id="name" required value={name} onChange={(e) => setName(e.target.value)} />
       </div>
       <div className="field">
-        <input id="email" type="email" placeholder=" " required value={email} onChange={(e) => setEmail(e.target.value)} />
-        <label htmlFor="email">Your email</label>
+        <label htmlFor="email">Email</label>
+        <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div className="field">
-        <textarea id="message" rows={4} placeholder=" " required value={message} onChange={(e) => setMessage(e.target.value)} />
-        <label htmlFor="message">Tell me about your project or role</label>
+        <label htmlFor="message">Message</label>
+        <textarea id="message" rows={5} required value={message} onChange={(e) => setMessage(e.target.value)} />
       </div>
-      <button type="submit" className="btn btn-gold">
-        Send message <span aria-hidden="true">→</span>
+      <button type="submit" className="pill-btn dark">
+        Send message
       </button>
     </form>
   );
