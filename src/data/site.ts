@@ -12,10 +12,21 @@ export const site = {
     "I turn messy business data into clear dashboards, reliable pipelines, and practical AI tools.",
   email: "gvsanjeeth11@gmail.com",
   resumeUrl: "", // e.g. "/resume.pdf" — put the PDF in /public
+  timeZone: "America/New_York",
+  available: "Open to roles · 2026",
+  rotatingWords: ["dashboards", "pipelines", "AI tools", "decisions"],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sanjeeth-rao-0bb204266" },
   ],
 };
+
+// Animated counters on the home page
+export const stats = [
+  { value: 3.89, decimals: 2, prefix: "", suffix: "", label: "GPA at Stevens Institute of Technology" },
+  { value: 5.4, decimals: 1, prefix: "$", suffix: "M", label: "Revenue loss surfaced by my cancellation model" },
+  { value: 31, decimals: 0, prefix: "", suffix: "", label: "Features engineered into a single predictive model" },
+  { value: 0, decimals: 0, prefix: "$", suffix: "", label: "Cloud cost to run my offline LLM pipeline" },
+];
 
 export type Project = {
   title: string;
@@ -44,6 +55,7 @@ export const projects: Project[] = [
       "Built a fully offline version running a Qwen model on llama.cpp on a laptop CPU, with no cloud API or internet required.",
     ],
     tags: ["Python", "LLM APIs", "Qwen", "llama.cpp", "Prompt Engineering"],
+    images: [{ src: "/projects/pdf-pipeline.svg", alt: "Unstructured PDF tables converted into clean CSV" }],
     featured: true,
   },
   {

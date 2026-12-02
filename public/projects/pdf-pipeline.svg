@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17150f"/>
+      <stop offset="1" stop-color="#0b0b0a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d4a55a"/>
+      <stop offset="1" stop-color="#f0d39c"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#efeae0" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <rect width="1200" height="600" fill="url(#dots)"/>
+
+  <!-- PDF document -->
+  <g transform="translate(130 90)">
+    <rect x="18" y="18" width="320" height="420" rx="10" fill="#000" opacity="0.35"/>
+    <rect width="320" height="420" rx="10" fill="#efeae0"/>
+    <path d="M260 0 L320 60 L260 60 Z" fill="#d8d2c4"/>
+    <rect x="28" y="30" width="58" height="22" rx="4" fill="#b5483c"/>
+    <text x="57" y="46" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">PDF</text>
+    <rect x="28" y="76" width="200" height="10" rx="5" fill="#2a2823" opacity="0.8"/>
+    <rect x="28" y="96" width="250" height="7" rx="3.5" fill="#2a2823" opacity="0.25"/>
+    <rect x="28" y="110" width="230" height="7" rx="3.5" fill="#2a2823" opacity="0.25"/>
+    <rect x="28" y="124" width="160" height="7" rx="3.5" fill="#2a2823" opacity="0.25"/>
+    <!-- messy table -->
+    <g stroke="#2a2823" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+      <rect x="28" y="150" width="264" height="120"/>
+      <line x1="28" y1="178" x2="292" y2="178"/>
+      <line x1="28" y1="208" x2="292" y2="208"/>
+      <line x1="28" y1="238" x2="292" y2="238"/>
+      <line x1="110" y1="150" x2="110" y2="270"/>
+      <line x1="200" y1="150" x2="200" y2="270"/>
+    </g>
+    <rect x="28" y="150" width="264" height="28" fill="#d4a55a" opacity="0.35"/>
+    <g fill="#2a2823" opacity="0.45">
+      <rect x="40" y="188" width="50" height="7" rx="3"/><rect x="122" y="188" width="60" height="7" rx="3"/><rect x="212" y="188" width="44" height="7" rx="3"/>
+      <rect x="40" y="218" width="38" height="7" rx="3"/><rect x="122" y="218" width="48" height="7" rx="3"/><rect x="212" y="218" width="64" height="7" rx="3"/>
+      <rect x="40" y="248" width="58" height="7" rx="3"/><rect x="122" y="248" width="30" height="7" rx="3"/><rect x="212" y="248" width="52" height="7" rx="3"/>
+    </g>
+    <!-- image block -->
+    <rect x="28" y="292" width="120" height="96" rx="6" fill="#2a2823" opacity="0.12"/>
+    <path d="M40 372 L78 330 L104 356 L120 340 L138 372 Z" fill="#2a2823" opacity="0.25"/>
+    <circle cx="120" cy="312" r="8" fill="#2a2823" opacity="0.25"/>
+    <rect x="166" y="300" width="126" height="7" rx="3.5" fill="#2a2823" opacity="0.25"/>
+    <rect x="166" y="314" width="110" height="7" rx="3.5" fill="#2a2823" opacity="0.25"/>
+    <rect x="166" y="328" width="120" height="7" rx="3.5" fill="#2a2823" opacity="0.25"/>
+    <rect x="166" y="342" width="80" height="7" rx="3.5" fill="#2a2823" opacity="0.25"/>
+  </g>
+
+  <!-- LLM core -->
+  <g transform="translate(600 300)">
+    <circle r="92" fill="none" stroke="#d4a55a" stroke-opacity="0.15" stroke-width="1"/>
+    <circle r="68" fill="none" stroke="#d4a55a" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle r="46" fill="#17150f" stroke="url(#gold)" stroke-width="2"/>
+    <text y="7" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#f0d39c" text-anchor="middle">LLM</text>
+    <text y="122" font-family="Menlo, Consolas, monospace" font-size="13" letter-spacing="2" fill="#8c877d" text-anchor="middle">QWEN · LLAMA.CPP</text>
+  </g>
+  <g stroke="url(#gold)" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M470 300 C 500 300, 500 300, 540 300" stroke-dasharray="2 8"/>
+    <path d="M660 300 C 700 300, 700 300, 730 300" stroke-dasharray="2 8"/>
+  </g>
+  <path d="M724 292 L736 300 L724 308" stroke="#f0d39c" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- CSV output -->
+  <g transform="translate(760 150)" font-family="Menlo, Consolas, monospace" font-size="15">
+    <rect x="14" y="14" width="320" height="300" rx="10" fill="#000" opacity="0.35"/>
+    <rect width="320" height="300" rx="10" fill="#131311" stroke="#d4a55a" stroke-opacity="0.5"/>
+    <rect width="320" height="44" rx="10" fill="#1c1a15"/>
+    <circle cx="22" cy="22" r="5" fill="#b5483c" opacity="0.8"/>
+    <circle cx="40" cy="22" r="5" fill="#d4a55a" opacity="0.8"/>
+    <circle cx="58" cy="22" r="5" fill="#6f9b6a" opacity="0.8"/>
+    <text x="300" y="27" fill="#8c877d" font-size="12" text-anchor="end">tables.csv</text>
+    <text x="24" y="84" fill="#f0d39c">region,units,revenue</text>
+    <text x="24" y="118" fill="#efeae0" opacity="0.85">north,1240,48210</text>
+    <text x="24" y="152" fill="#efeae0" opacity="0.85">south,980,39112</text>
+    <text x="24" y="186" fill="#efeae0" opacity="0.85">east,1515,61870</text>
+    <text x="24" y="220" fill="#efeae0" opacity="0.85">west,1102,44508</text>
+    <rect x="24" y="246" width="9" height="18" fill="#d4a55a"/>
+  </g>
+</svg>
