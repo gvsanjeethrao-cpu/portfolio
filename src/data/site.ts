@@ -44,11 +44,48 @@ const dash = (file: string, alt: string): Shot => ({
   h: 1000,
 });
 
+const spend = (file: string, alt: string, w = 1915, h = 1000): Shot => ({
+  src: `/projects/spendlens/${file}.png`,
+  alt,
+  w,
+  h,
+});
+
 export const projects: Project[] = [
+  {
+    title: "SpendLens AI",
+    name: "Intelligent Expense Tracking Agent",
+    year: "2026",
+    summary:
+      "An AI expense tracker that reads receipt photos and PDF invoices, checks every amount to the cent, and answers questions about your spending.",
+    description:
+      "A full-stack app built as my FE524 final project at Stevens. Each receipt goes through image preprocessing, OCR, handwriting recognition and a multimodal LLM that returns structured JSON. Python then validates every amount to the cent, and a person reviews and confirms the record. Confirmed receipts feed SQL dashboards and a RAG assistant whose answers are checked number by number against the database before they are shown.",
+    highlights: [
+      "Five-stage pipeline: OpenCV preprocessing, Tesseract OCR, TrOCR handwriting recognition, a multimodal LLM with Structured Outputs, and deterministic Decimal validation in integer cents.",
+      "RAG assistant built on ChromaDB embeddings and 11 SQL function-calling tools, with backend checks on every number, every cited receipt, and questions the data can't answer.",
+      "Benchmarked OCR + regex, LLM-only and hybrid pipelines on a labeled receipt set: the AI pipelines read 90% of totals exactly versus 60% for regex rules, and flagged the unreadable receipt instead of guessing.",
+      "Chatbot evaluation: 100% numerical accuracy and source attribution, correct abstention when no records match, and a prompt injection printed on a receipt was ignored.",
+      "Cut LLM input tokens by up to 40% with prompt caching, compact tool output, and skipping redundant model calls.",
+    ],
+    metrics: [
+      { value: "100%", label: "Chatbot numerical accuracy" },
+      { value: "11", label: "SQL function-calling tools" },
+      { value: "40%", label: "Fewer LLM input tokens" },
+    ],
+    tags: ["Python", "FastAPI", "React", "OpenAI API", "RAG", "ChromaDB", "SQLite", "Tesseract", "TrOCR", "OpenCV"],
+    images: [
+      spend("overview", "Overview dashboard: KPIs, monthly spending, and spending by category", 1915, 1003),
+      spend("analytics", "Analytics: monthly totals and receipts per month", 1914, 994),
+      spend("assistant", "AI assistant grounded in confirmed receipts", 1914, 970),
+      spend("evaluation", "AI evaluation: extraction pipelines compared against ground truth", 1555, 967),
+      spend("expenses", "All expenses: searchable table with CSV export", 1915, 991),
+    ],
+    repo: "https://github.com/gvsanjeethrao-cpu/Spendlens",
+  },
   {
     title: "Hotel Cancellation Intelligence",
     name: "Hotel Cancellation Analysis",
-    year: "2026",
+    year: "2025",
     summary:
       "An analytics and prediction dashboard that forecasts NYC hotel cancellations and the revenue they put at risk.",
     description:
